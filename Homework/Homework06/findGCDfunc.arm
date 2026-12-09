@@ -1,0 +1,19 @@
+.global _findGCD
+.align 2
+
+_findGCD:
+    cbz x1, gcd_done
+    cbz x0, use_b
+gcd_loop:
+    cmp x0, x1
+    b.eq gcd_done 
+    b.hi a_is_bigger
+    sub x1, x1, x0
+    b gcd_loop
+a_is_bigger:
+    sub x0, x0, x1
+    b gcd_loop
+use_b:
+    mov x0, x1
+gcd_done:
+    ret

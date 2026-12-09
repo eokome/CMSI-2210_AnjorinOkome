@@ -1,0 +1,37 @@
+.global _main
+.align 2
+
+_main: 
+    mov x0, #0x69
+    bl paritygen
+    add x0, x0, #48
+    adrp x1, outbuf@PAGE
+    add x1, x1, outbuf@PAGEOFF
+    strb w0, [x1]
+    mov w2, #10
+    strb w2, [x1, #1]
+    mov x0, #1
+    mov x2, #2
+    mov x16, #4
+    svc #0x80
+    mov x0, #0
+    mov x16, #1
+    svc #0x80
+
+paritygen:
+    mov w1, #0
+    mov w2, #8
+count_loop:
+    tst w0, #1
+    b.eq skip_count
+    add w1, w1, #1
+skip_count:
+    lsr w0, w0, #1
+    subs w2, w2, #1
+    b.ne count_loop
+    and w1, w1, #1
+    eor w0, w1, #1
+    ret
+
+.section __DATA,__bss
+outbuf: .space 2
